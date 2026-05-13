@@ -1,0 +1,27 @@
+[project]
+name = "autograde"
+version = "0.1.0"
+description = "CLI tool that inspects a Git repository and reports whether required conditions hold."
+readme = "README.md"
+authors = [
+    { name = "zeref-sv00", email = "simonvincent00@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = []
+
+[project.scripts]
+autograde = "autograde:main"
+
+[build-system]
+requires = ["uv_build>=0.11.13,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.3",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+pythonpath = ["src"]
